@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+/* ======== HEADER ======== */
+header {
+    background: #000;
+    color: #fff;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    margin-top: 15px;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: #ffc107;
+}
+
+/* ======== CONTAINER DO FORMULÁRIO ======== */
+#contactForm {
+    max-width: 500px;
+    background: #fff;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    animation: fadeIn .8s ease;
+}
+
+#contactForm h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #222;
+}
+
+/* ======== CAMPOS DO FORMULÁRIO ======== */
+#contactForm form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#contactForm label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+#contactForm input,
+#contactForm textarea {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: #000;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+/* ======== BOTÃO ======== */
+#contactForm button {
+    padding: 12px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#contactForm button:hover {
+    background-color: #ffc107;
+    color: #000;
+}
+
+/* ======== ANIMAÇÃO ======== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 480px) {
+    #contactForm {
+        padding: 20px;
+        margin: 25px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}

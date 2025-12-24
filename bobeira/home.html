@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda de Blusas de Frio</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <header>
+        <h1>Venda de Roupas</h1>
+        <nav>
+            <ul>
+                <li><a href="contato.html">Entre em Contato</a></li>
+                 <li><a href="Pagamento.html">Pagamento</a></li>
+               
+            </ul>
+        </nav> 
+        
+    </header>
+
+    <section id="hero">
+        <h2>Bem-vindo à nossa loja de blusas </h2>
+        <p>Descubra as melhores opções para ficar no estilo .</p>
+        <a href="index.html">Veja Nossos Produtos</a>
+    </section>
+
+    
+
+    <section id="about">
+        <h2>Sobre Nós</h2>
+        <p>Somos uma loja dedicada a fornecer as melhores blusas de frio para manter você confortável e aquecido durante o inverno. Nossos produtos são feitos com materiais de alta qualidade e estilo único.</p>
+    </section>
+   
+   <!-- Adicione esta seção ao HTML da sua página -->
+<section id="socialButtons">
+    <button onclick="shareOnFacebook()"><img src="face.jpg" alt="Facebook Icon" width="30px"> </button>
+    <button onclick="shareOnTwitter()"><img src="x.jpg" alt="Twitter Icon" width="30px"></button>
+    <button onclick="shareOnInstagram()"><img src="OIP.jpg" alt="" width="30px"> </button>
+</section>
+<script>
+    function shareOnFacebook() {
+        var url = encodeURIComponent(window.location.href);
+        window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, 'Compartilhar no Facebook', 'width=600,height=400');
+    }
+
+    function shareOnTwitter() {
+        var url = encodeURIComponent(window.location.href);
+        window.open('https://twitter.com/intent/tweet?url=' + url, 'Compartilhar no Twitter', 'width=600,height=300');
+    }
+
+    function shareOnInstagram() {
+        // Replace 'YOUR_INSTAGRAM_URL' with your Instagram profile URL
+        var url = 'https://www.instagram.com/bernardo_dp2/';
+        window.open(url, 'Compartilhar no Instagram', 'width=600,height=400');
+    }
+</script>
+<footer>
+    <p>© 2025 Minha Loja de Roupas — Todos os direitos reservados.</p>
+</footer>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda de Blusas de Frio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js" defer></script>
+</head>
+<!-- BOTÃO FLUTUANTE DO CARRINHO -->
+<div class="cart-float" onclick="toggleCart()"document.getElementById("cartCount").innerText = cart.length;>
+    🛒
+    <span id="cartCount">0</span>
+</div>
+<body>
+
+<header class="main-header">
+   <div class="logo">
+    <img src="LOGO.png" alt="Bernardo Grifes" class="logo-img">
+    <span class="slogan">Estilo • Conforto • Qualidade</span>
+</div>
+
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Produtos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+           <li>
+    <a href="javascript:void(0)" class="pay-btn" onclick="toggleCart()">
+        🛒 Carrinho
+        <span id="cart-count" class="cart-badge">0</span>
+    </a>
+</li>
+    </nav>
+</header>
+<section class="search-section">
+    <h2>O que você está procurando?</h2>
+    <div class="search-box">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Busque por marca, modelo ou nome da blusa..."
+            onkeyup="searchProducts()"
+        >
+    </div>
+</section>
+
+<!-- ===================== PRODUTOS ===================== -->
+
+<section id="products" class="products-container">
+
+    <div class="product">
+        <img src="kevin.jpg" alt="Blusa Kevin" width="150">
+        <h2>Blusa do eterno Mc Kevin</h2>
+        <p>Conforto e estilo em uma única peça!</p>
+        <p>Preço: R$ 99,99</p>
+        <button onclick="addToCart('Blusa de Frio do mc kevin', 99.99)">Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="product">
+        <img src="oakley.jpg" alt="Oakley" width="150">
+        <h2>Blusa da Oakley</h2>
+        <p>Conforto e estilo em uma única peça!</p>
+        <p>Preço: R$ 150,00</p>
+        <button onclick="addToCart('Blusa da Oakley', 150.00)">Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="product">
+        <img src="mcd.jpg" alt="MCD" width="150">
+        <h2>Blusa da MCD</h2>
+        <p>Conforto e estilo.</p>
+        <p>Preço: R$ 200,00</p>
+        <button onclick="addToCart('Blusa da MCD', 200.00)">Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="product">
+        <img src="BLUSA NIKE FRY-FIT.webp" width="150">
+        <h2>Blusa NIKE DRY-FIT</h2>
+        <p>Qualidade premium.</p>
+        <p>Preço: R$ 180,00</p>
+        <button onclick="addToCart('Blusa Nike DRY-FIT', 180.00)">Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="product">
+        <img src="BLUSA GALO 2.webp" width="150">
+        <h2>CAMISA DO GALO</h2>
+        <p>Design moderno.</p>
+        <p>Preço: R$ 170,00</p>
+        <button onclick="addToCart('Camisa do Galo', 170.00)">Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="product">
+        <img src="blusa brasil.webp" width="150">
+        <h2>Blusa de frio do Brasil</h2>
+        <p>Estilo premium.</p>
+        <p>Preço: R$ 230,00</p>
+        <button onclick="addToCart('blusa brasil', 230.00)">Adicionar ao Carrinho</button>
+    </div>
+
+    <div class="product">
+        <img src="lacoste.webp" width="150">
+        <h2>Blusa Lacoste</h2>
+        <p>Elegância e estilo.</p>
+        <p>Preço: R$ 250,00</p>
+        <button onclick="addToCart('Blusa Lacoste', 250.00)">Adicionar ao Carrinho</button>
+    </div>
+<div class="product">
+        <img src="polo.jpeg" width="150">
+        <h2>camisa polo</h2>
+        <p>Estilo e Discreto .</p>
+        <p>Preço: R$ 140,00</p>
+        <button onclick="addToCart('Blusa Lacoste', 140.00)">Adicionar ao Carrinho</button>
+    </div>
+<div class="product" data-brand="nike">
+
+        <img src="regata.webp" width="150">
+        <h2>REGATA CANELADA </h2>
+        <p>Confortavel e Discreta </p>
+        <p>Preço: R$ 75,00</p>
+        <button onclick="addToCart('Blusa Lacoste', 75.00)">Adicionar ao Carrinho</button>
+    </div>
+
+</section>
+
+
+<!-- ===================== CARRINHO ===================== -->
+ 
+<div id="cartBanner">
+    🛒 Carrinho
+    <span id="cartCount">0</span>
+</div>  
+<div id="cart" class="cart-container">
+    <h2>Carrinho de Compras</h2>
+
+    <ul id="cartItems"></ul>
+
+    <p id="total">Total: R$ 0,00</p>
+
+    <div class="coupon">
+        <label for="couponCode">Digite seu cupom:</label>
+        <input type="text" id="couponCode" placeholder="Ex: Bernardo10">
+        <button onclick="applyCoupon()">Aplicar Cupom</button>
+    </div>
+
+    <p id="couponMessage"></p>
+
+    <button onclick="showCheckoutForm()">Finalizar Compra</button>
+</div>
+<footer>
+    <p>© 2025 Minha Loja de Roupas — Todos os direitos reservados.</p>
+</footer>
+<div id="loader"></div>
+</body>
+</html>

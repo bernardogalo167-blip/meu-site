@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento | Bernardo Grifes</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    background:#f4f6f8;
+    font-family:Arial, sans-serif;
+}
+
+/* CARD PRINCIPAL */
+.payment-container{
+    max-width:750px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+/* TITULOS */
+.payment-container h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* FRETE */
+.frete-box{
+    background:#f9f9f9;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.frete-box input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:10px;
+}
+
+.frete-opcao{
+    border:2px solid #ddd;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:.3s;
+}
+
+.frete-opcao:hover{
+    border-color:#000;
+}
+
+.frete-opcao.active{
+    border-color:#000;
+    background:#f1f1f1;
+}
+
+/* TOTAL */
+.total-box{
+    background:#111;
+    color:#fff;
+    padding:15px;
+    border-radius:12px;
+    font-size:18px;
+    text-align:center;
+    margin:20px 0;
+}
+
+/* PAGAMENTO */
+.pay-option{
+    border:2px solid #ddd;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-bottom:10px;
+}
+
+.pay-option input{
+    margin-right:10px;
+    transform:scale(1.3);
+}
+
+/* CAMPOS */
+.form-group{
+    margin-top:10px;
+}
+
+.form-group input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+/* BOTÃO */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#000;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#333;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<section class="payment-container">
+
+<h2>Finalizar Pagamento</h2>
+
+<!-- FRETE -->
+<div class="frete-box">
+    <h3>Calcular Frete</h3>
+    <input type="text" id="cep" placeholder="Digite seu CEP">
+    <button onclick="calcularFrete()">Calcular Frete</button>
+    <div id="freteResult"></div>
+</div>
+
+<!-- TOTAL -->
+<div class="total-box" id="totalPagamento">Total: R$ 0,00</div>
+
+<!-- PAGAMENTO -->
+<div class="pay-option">
+    <input type="radio" name="pagamento" checked onclick="mostrarPagamento('cartao')">
+    Cartão de Crédito
+</div>
+
+<div class="pay-option">
+    <input type="radio" name="pagamento" onclick="mostrarPagamento('pix')">
+    Pix
+</div>
+
+<div class="pay-option">
+    <input type="radio" name="pagamento" onclick="mostrarPagamento('boleto')">
+    Boleto
+</div>
+
+<!-- CARTÃO -->
+<div id="cartao">
+    <div class="form-group"><input placeholder="Número do cartão"></div>
+    <div class="form-group"><input placeholder="Nome no cartão"></div>
+    <div class="form-group"><input placeholder="Validade"></div>
+    <div class="form-group"><input placeholder="CVV"></div>
+    <button>Pagar com Cartão</button>
+</div>
+
+<!-- PIX -->
+<div id="pix" class="hidden">
+    <p style="text-align:center">Escaneie o QR Code</p>
+    <img src="QRDODE.png" width="220" style="display:block;margin:auto">
+</div>
+
+<!-- BOLETO -->
+<div id="boleto" class="hidden">
+    <p style="text-align:center">Boleto gerado após confirmação</p>
+</div>
+
+</section>
+
+<script>
+let freteSelecionado = 0;
+const totalCompra = parseFloat(localStorage.getItem("totalCompra")) || 0;
+
+atualizarTotal();
+
+/* FRETE */
+function calcularFrete(){
+    const cep = document.getElementById("cep").value.replace(/\D/g,"");
+    const result = document.getElementById("freteResult");
+
+    if(cep.length !== 8){
+        result.innerHTML = "<p>CEP inválido</p>";
+        return;
+    }
+
+    const pac = 25;
+    const sedex = 45;
+
+    result.innerHTML = `
+        <div class="frete-opcao" onclick="selecionarFrete(${pac},this)">
+            PAC - R$ ${pac},00 (5 a 8 dias)
+        </div>
+        <div class="frete-opcao" onclick="selecionarFrete(${sedex},this)">
+            SEDEX - R$ ${sedex},00 (2 a 3 dias)
+        </div>
+    `;
+}
+
+function selecionarFrete(valor,el){
+    freteSelecionado = valor;
+    localStorage.setItem("freteSelecionado",valor);
+
+    document.querySelectorAll(".frete-opcao").forEach(f=>f.classList.remove("active"));
+    el.classList.add("active");
+
+    atualizarTotal();
+}
+
+/* TOTAL */
+function atualizarTotal(){
+    const frete = parseFloat(localStorage.getItem("freteSelecionado")) || 0;
+    const total = totalCompra + frete;
+
+    document.getElementById("totalPagamento").innerText =
+        `Total: R$ ${total.toFixed(2)}`;
+}
+
+/* PAGAMENTO */
+function mostrarPagamento(tipo){
+    document.getElementById("cartao").classList.add("hidden");
+    document.getElementById("pix").classList.add("hidden");
+    document.getElementById("boleto").classList.add("hidden");
+
+    document.getElementById(tipo).classList.remove("hidden");
+}
+</script>
+<script>
+function finalizarCompraWhatsApp() {
+
+    const produtos = JSON.parse(localStorage.getItem("cart")) || [];
+    const totalProdutos = parseFloat(localStorage.getItem("totalCompra")) || 0;
+    const frete = parseFloat(localStorage.getItem("freteSelecionado")) || 0;
+
+    if (frete === 0) {
+        alert("Selecione o frete antes de finalizar.");
+        return;
+    }
+
+    let mensagem = "🛍️ *NOVO PEDIDO - BERNARDO GRIFES*%0A%0A";
+
+    mensagem += "*📦 Produtos:*%0A";
+    produtos.forEach((p, i) => {
+        mensagem += `${i + 1}. ${p.name} - R$ ${p.price.toFixed(2)}%0A`;
+    });
+
+    mensagem += `%0A*🚚 Frete:* R$ ${frete.toFixed(2)}`;
+    mensagem += `%0A*💰 Total dos produtos:* R$ ${totalProdutos.toFixed(2)}`;
+    mensagem += `%0A*💳 Total final:* R$ ${(totalProdutos + frete).toFixed(2)}`;
+
+    mensagem += `%0A%0A📍 *Aguardando confirmação do pagamento*`;
+
+    const telefone = "55SEUNUMEROAQUI"; // EX: 5511999999999
+    const url = `https://wa.me/${telefone}?text=${mensagem}`;
+
+    window.open(url, "_blank");
+}
+</script>
+<button onclick="finalizarCompraWhatsApp()">
+    Finalizar pedido no WhatsApp
+</button>
+</body>
+</html>
